@@ -1,0 +1,20 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Carol and Josh (jhdrummer3).
+# Starts Honey Bun from this folder (the Linux download from GitHub).
+# If something it needs is missing, it first runs scripts/build-linux.sh, which
+# installs what is needed, and adds Honey Bun to the menu.
+SELF=$(readlink -f "$0"); HERE=$(dirname "$SELF")
+if python3 -c 'import gi, sqlite3, wx
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk' >/dev/null 2>&1; then
+  HONEY_BUN_COMMAND=$SELF; export HONEY_BUN_COMMAND
+  exec python3 "$HERE/honey_bun/__main__.py" "$@"
+fi
+echo "Honey Bun needs a few things first. Running the Linux installer."
+bash "$HERE/scripts/build-linux.sh" || exit 1
+for c in "$HOME/.nix-profile/bin/honey-bun" "$HOME/.local/bin/honey-bun"; do
+  [ -x "$c" ] && [ "$(readlink -f "$c")" != "$SELF" ] && exec "$c" "$@"
+done
+echo "Honey Bun could not start. Run: bash \"$HERE/scripts/build-linux.sh\"" >&2
+exit 1

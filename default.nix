@@ -1,6 +1,8 @@
 # Honey Bun: the app and the server.
 # Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0-or-later.
-{ pkgs ? import <nixpkgs> { } }:
+{ pkgs ? (let found = builtins.tryEval (import <nixpkgs> { }); in
+    if found.success then found.value
+    else import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") { }) }:
 let py = pkgs.python3.withPackages (p: [ p.wxpython p.pygobject3 ]);
 in pkgs.stdenv.mkDerivation {
   pname = "honey-bun";

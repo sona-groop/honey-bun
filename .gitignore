@@ -3,3 +3,4 @@ result
 windows/build/
 windows/cache/
 mobile/android/build/
+dist/

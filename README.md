@@ -15,7 +15,8 @@ Shared folders for Sona people, on Sona and on Windows. It works like Dropbox, O
 
 ## Install
 
-- Sona or another Linux with Nix: `nix profile install -f https://github.com/sona-groop/honey-bun/archive/main.tar.gz` or `nix-build`, then `result/bin/honey-bun`.
+- Arch, Debian, Ubuntu, Fedora, NixOS and Sona: download `HoneyBun-Linux-Installer.sh` from the newest release, then run `bash HoneyBun-Linux-Installer.sh`. It installs Honey Bun with a menu entry, and asks for your password only if something is missing.
+- Or, with Nix: `nix profile install -f https://github.com/sona-groop/honey-bun/archive/main.tar.gz` or `nix-build`, then `result/bin/honey-bun`.
 - iPhone and iPad: in Safari, open the address of your server with `/app/` at the end. Choose Share, then Add to Home Screen.
 - Android 10 and newer: install HoneyBun.apk from the newest release.
 - Windows 10 and 11: run HoneyBun-Setup.exe from the newest release. It needs no administrator rights. It is not signed, so Windows may ask whether you trust it: choose More info, then Run anyway.
@@ -39,4 +40,4 @@ The person who runs the server can read the files on it, so use a server run by 
 
 ## License
 
-Copyright (C) 2026 Carol and Josh (jhdrummer3). GNU Affero General Public License, version 3 or later. See [LICENSE](LICENSE).
+Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdrummer3). GNU Affero General Public License, version 3 or later. See [LICENSE](LICENSE).
